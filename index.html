@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2 meses de nós · Kaa &amp; Jai ♡</title>
+<title>5 meses de nós · Kaa &amp; Jai ♡</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -426,7 +426,7 @@ footer{
 
     <div class="hero__conteudo">
       <span class="rotulo">Kaa &amp; Jai</span>
-      <h1>Dois meses<br><em>de nós</em></h1>
+      <h1 id="tituloMeses">Cinco meses<br><em>de nós</em></h1>
       <p class="hero__data">Desde 13 de junho de 2026, às 2h35</p>
 
       <div class="contador" id="contador" role="timer" aria-live="off">
@@ -617,10 +617,25 @@ footer{
   var elMin = document.getElementById("minutos");
   var elSeg = document.getElementById("segundos");
   var elResumo = document.getElementById("resumo");
+  var elTituloMeses = document.getElementById("tituloMeses");
 
   function doisDigitos(n){ return n < 10 ? "0" + n : String(n); }
 
   function plural(n, um, muitos){ return n + " " + (n === 1 ? um : muitos); }
+
+  function mesesPorExtenso(n){
+    var unidades = ["", "Um", "Dois", "Três", "Quatro", "Cinco", "Seis", "Sete", "Oito", "Nove", "Dez", "Onze", "Doze"];
+    var especiais = ["", "Treze", "Catorze", "Quinze", "Dezesseis", "Dezessete", "Dezoito", "Dezenove"];
+    var dezenas = ["", "", "Vinte", "Trinta", "Quarenta", "Cinquenta", "Sessenta", "Setenta", "Oitenta", "Noventa"];
+    if (n < unidades.length) return unidades[n];
+    if (n < 20) return especiais[n - 12];
+    if (n < 100){
+      var dezena = Math.floor(n / 10);
+      var unidade = n % 10;
+      return dezenas[dezena] + (unidade ? " e " + unidades[unidade].toLowerCase() : "");
+    }
+    return String(n);
+  }
 
   function atualizarContador(){
     var agora = new Date();
@@ -650,6 +665,8 @@ footer{
     var texto = "são " + plural(meses, "mês", "meses");
     if (diasRestantes > 0) texto += " e " + plural(diasRestantes, "dia", "dias");
     elResumo.textContent = texto + " ao seu lado";
+    elTituloMeses.innerHTML = mesesPorExtenso(meses) + " " + (meses === 1 ? "mês" : "meses") + "<br><em>de nós</em>";
+    document.title = plural(meses, "mês", "meses") + " de nós · Kaa & Jai ♡";
   }
   atualizarContador();
   setInterval(atualizarContador, 1000);
